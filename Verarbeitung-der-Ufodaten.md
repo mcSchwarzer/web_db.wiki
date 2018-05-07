@@ -20,6 +20,8 @@ Anschließend werden die Daten wieder in JSON-Format in eine neue Datei geschrie
 
 Mit dem Skript können 10871 der 12600 Fehlerhaften Datensätze korrigiert werden. Die restlichen Datensätze besitzen keine Geolocation, weshalb diese nicht verbessert werden können.
 
+##to_ndjson.java
 
+In diesem Java Code befinden sich verschiedene Methoden die verwendet wurden um Datensätze zu verarbeiten. Eine grundlegende Methode ist ```toNdJson()```. Diese Methode wandelt ein JSON in ein NDJSON um.
 
 
