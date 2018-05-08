@@ -7,8 +7,7 @@ Der Korrelationskoeffizient nach Bravais und Pearson gibt den Korrelationsgrad z
 - 0,3 bis 0,7: schwache positive Korrelation
 - 0,7 bis 1,0: starke positive Korrelation
 
-Die Python-Bibliothek Numpy berechnet den Korrelationskoeffizienten von Bravais und Pearson. Dazu sind zwei Arrays benötigt, die dieselbe Länge besitzen.
-
+Die Python-Bibliothek Numpy berechnet diesen Koeffizienten. Dazu sind zwei Arrays benötigt, die dieselbe Länge besitzen. Dabei wird die Entwicklung der beiden Arrays verglichen und schließlich der Grad der Korrelation ausgegeben.
 
 ```python
 import numpy
