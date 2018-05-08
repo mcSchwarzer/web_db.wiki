@@ -1,4 +1,3 @@
-# Elasticsearch und Kibana
 Elasticsearch und Kibana helfen zur Visualisierung und letztlich Datenauswertung.
 Um die relevanten Daten einzuspeisen folgen Sie bitte folgenden Anweisungen:
 
