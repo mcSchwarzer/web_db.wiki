@@ -12,3 +12,5 @@ Die ursprüngliche .csv-Datei wurde in eine .json-Datei umformatiert. Ausgewerte
 ![Korrelation per Staat](https://github.com/mcSchwarzer/web_db/blob/master/visualization/drugs/allestaaten.png)
 ![Tabelle der Korrelation pro Staat](https://github.com/mcSchwarzer/web_db/blob/master/visualization/drugs/table.png)
 ![Karte der Korrelation pro Staat](https://github.com/mcSchwarzer/web_db/blob/master/visualization/drugs/map.png)
+
+Die Korrelation kann grundsätzlich nicht bestätigt werden. In North Carolina ist der Korrelationskoeffizient mit 0,73 am höchsten, es korreliert somit stark. Generell korrelieren die Datensätze aber nicht zufriedenstellend. Der Korrelationskoeffizient in den gesamten USA beträgt 0.5862. Abschließend kann aber behauptet werden, dass die UFO-Sichtungen und die Drogentote in den USA zwischen 1999 und 2015 zumindest ein bisschen korrelieren.
