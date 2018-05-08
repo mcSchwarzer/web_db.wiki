@@ -1,4 +1,3 @@
-# Korrelation der UFO-Sichtungen mit Drogenkonsum
 ## Einführung
 Die grundlegende Schwierigkeit der Korrelation von UFO-Sichtungen mit Drogenkonsum sind die vorhandenen Daten. Drogenkonsum ist in fast ausschließlich jedem Land illegal und somit ist der Großteil des Konsums nicht dokumentiert. Konsumdaten sind insgesamt sehr schwierig zu dokumentieren. Schließlich gibt es in den USA von der Regierung einen Datensatz, der die Todesfälle durch übermäßigen Drogenkonsum zwischen 1999 bis 2015 dokumentiert
 (Quelle: https://catalog.data.gov/dataset/drug-poisoning-mortality-by-state-united-states). Dieser besitzt folgende Daten, wovon nur das Jahr, der Staat und die Anzahl der Tode wichtig für die Korrelation sind.
@@ -11,4 +10,5 @@ Die ursprüngliche .csv-Datei wurde in eine .json-Datei umformatiert. Ausgewerte
 
 ## Auswertung
 ![Korrelation per Staat](https://github.com/mcSchwarzer/web_db/blob/master/visualization/drugs/allestaaten.png)
-
+![Tabelle der Korrelation pro Staat](https://github.com/mcSchwarzer/web_db/blob/master/visualization/drugs/table.png)
+![Karte der Korrelation pro Staat](https://github.com/mcSchwarzer/web_db/blob/master/visualization/drugs/map.png)
