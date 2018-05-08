@@ -1,5 +1,5 @@
 
-## state.py
+## ufo_location_correction.py
 Von den ca. 88000 UFO-Datensätzen waren ca. 12600 Einträge ohne "country"- und "state"-Attribute. Somit waren diese fehlerhaft und nur begrenzt geeignet zur Visualisierung der Daten. Das state.py Skript sucht nach Einträgen, welche keinen Staate oder Land eingetragen haben. In dem Falle, dass ein Eintrag gefunden wird und dieser einen Geopoint hinterlegt hat, wird über die [Python Reverse Geocoder Bibliothek](https://github.com/thampiman/reverse-geocoder) der volle Staatsname, sowie das Kürzel des Staates und der Landesname ermittelt. Diese Bibliothek kann mithilfe von Latitude und Longitude standortbezogene Informationen abrufen. 
 
 Wenn man die Koordinaten der Bibliothek übergibt erhält man ein JSON-Array zurück:
@@ -20,8 +20,16 @@ Anschließend werden die Daten wieder in JSON-Format in eine neue Datei geschrie
 
 Mit dem Skript können 10871 der 12600 Fehlerhaften Datensätze korrigiert werden. Die restlichen Datensätze besitzen keine Geolocation, weshalb diese nicht verbessert werden können.
 
-##to_ndjson.java
+## data_formatter.java
+### processUfoData()
+Die Methode ```processUfoData()``` ließt die UFO-Daten ein und iteriert durch diese. Für jedes Sichtungsobjekt wird das Attribut "datetime" geteit in zwei separate Attribute "date" und "time" getrennt. Zusätzlich wird der Geopoint umformatiert, sodass Elasticsearch diesen erkennt. 
+Weiterhin werden Fehler im Datensatz behoben. Dazu zählen die Korrektur von dem Attribute "time", sowie der Geopoint. Bei dem Attribut "time" existieren einige Datensätze die "24:00" beinhalten. Dies wird nicht von Elasticsearch akzeptiert. "24:00" wird in "0:00" umbenannt. Eine Hand von Datensätzen besitzt zudem Buchstaben im Geopoint. Mit der Methode werden diese gelöscht.
 
-In diesem Java Code befinden sich verschiedene Methoden die verwendet wurden um Datensätze zu verarbeiten. Eine grundlegende Methode ist ```toNdJson()```. Diese Methode wandelt ein JSON in ein NDJSON um.
+### toNdJson()
+In diesem Java Code befinden sich verschiedene Methoden die verwendet wurden um Datensätze zu verarbeiten. Eine grundlegende Methode ist `toNdJson()`. Diese Methode wandelt ein JSON-Array in ein NDJSON um. Dabei wird jedes Objekt, also jeder Eintrag, eingelesen und in eine neue Datei geschrieben. Vor jedes Objekt wird noch zusätzlich eine Indexzeile gesetzt, welche die ID sowie den Schemanamen enthält: ```{"index":{"_index":"ufo_data","_id":5}}``` Das Schema wird festgelegt mit Hilfe von Elasticsearch und Kibana.
+
+# Durchführung
+
+
 
 
