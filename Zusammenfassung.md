@@ -1,4 +1,3 @@
-# Zusammenfassung
 ## Herausforderungen
 ### Datensätze
 Um auf die einleitende These einzugehen mussten repräsentative Datensätze gefunden werden. Das war nicht immer möglich, da sich Datensätze z.B. im Zeitraum, in der Detailgenauigkeit und in der Repräsentativität unterscheiden.
