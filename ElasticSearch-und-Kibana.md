@@ -77,9 +77,10 @@ PUT /correlation_drugs
       }
     }
 }
+
 ```
 - S&P 500 Korrelation mit UFO-Daten
-```
+```javascript
 PUT /corell_ufo_sandp
 {
 
@@ -93,6 +94,7 @@ PUT /corell_ufo_sandp
       }
     }
 }
+
 ```
 - Education-Daten:
 ```javascript
@@ -111,6 +113,7 @@ PUT /sichtungen_edu
     }
   }
 }
+
 ```
 - UFO-Daten pro Quartal:
 ```javascript
@@ -167,6 +170,7 @@ PUT /weather_per_quarter
     }
   }
 }
+
 ```
 
 ```javascript
