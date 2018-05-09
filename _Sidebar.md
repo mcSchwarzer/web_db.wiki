@@ -10,9 +10,9 @@
 [[Korrelationskoeffizient]]
 
 # Korrelieren der Daten
-[[Korrelation der UFO Daten mit den Drogentoten]]
+[[Korrelation der UFO Daten mit Drogentoten]]
 
-[[Korrelation UFO Daten mit S&P500]]
+[[Korrelation UFO Daten mit S&P 500]]
 
 # Abschluss
 [[Fazit]]
