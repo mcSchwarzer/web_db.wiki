@@ -19,7 +19,7 @@ Im correlation_sandp_ufodata.py Skript werden die Datensätze mit den UFO-Daten 
 
 # Visualisierung der Daten
 
-![Standard & Poor's 500 Korrelation zu UFO Sichtungen ](https://github.com/mcSchwarzer/web_db/tree/master/visualization/s%26p/s%26p_correl_ufo.png)
+![Standard & Poor's 500 Korrelation zu UFO Sichtungen ](web_db/visualization/s&p/s&p_correl_ufo.png)
 
 # Fazit
 Die konjunkturelle Lage hat nur eine schwache Korrelation mit den UFO-Daten.
