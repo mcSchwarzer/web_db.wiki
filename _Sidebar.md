@@ -1,5 +1,5 @@
 # Grundlagen
-[[Einführung]]
+[[Einleitung]]
 
 [[ElasticSearch und Kibana]]
 
