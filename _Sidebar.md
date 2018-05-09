@@ -12,7 +12,7 @@
 # Korrelieren der Daten
 [[Korrelation der UFO Daten mit Drogentoten]]
 
-[[Korrelation UFO Daten mit S&P 500]]
+[[Korrelation der UFO Daten mit S&P 500]]
 
 # Abschluss
 [[Fazit]]
