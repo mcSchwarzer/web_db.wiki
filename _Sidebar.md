@@ -9,6 +9,9 @@
 
 [[Korrelationskoeffizient]]
 
+# Visualisierungen
+[[Grafische Auswertung der einzelnen Datensätze]]
+
 # Korrelieren der Daten
 [[Korrelation der UFO Daten mit Drogentoten]]
 
