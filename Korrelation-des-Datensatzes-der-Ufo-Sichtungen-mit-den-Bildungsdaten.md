@@ -25,6 +25,6 @@ Die ND-Json-Datei wird über Curl eingefügt:
 curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/edu_data_refined/doc/_bulk?pretty" --data-binary @PFAD_ZUM_EDU_DATENSATZ_IN_NDJSON
 ```
 Nun kann man die durchschnittlichen SAT- & ACT-Scores in Kibana visualisieren. In diesem Fall wurden die durchschnittlichen ACT- und SAT-Scores pro Staat in einem Balkendiagramm dargestellt. Wie zu erwarten ähneln sich die beiden Attribute.
-![Balkendiagramm SAT/ACT](https://www.pic-upload.de/view-35297638/b.png.html)
+![Balkendiagramm SAT/ACT](https://github.com/mcSchwarzer/web_db/blob/master/others/b.png)
 Die Daten scheinen nach visueller Überprüfung zu stimmen.
 ## 
