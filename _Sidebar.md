@@ -14,6 +14,6 @@
 
 [Korrelation der UFO Daten mit S&P 500](https://github.com/mcSchwarzer/web_db/wiki/Korrelation-der-UFO-Daten-mit-S&P-500)
 
-[[How To]]
+[[How To?]]
 # Abschluss
 [[Fazit]]
