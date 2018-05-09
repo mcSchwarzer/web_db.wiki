@@ -1,5 +1,5 @@
 # Einführung
-Zur Widerspiegelung der Wirtschaftslage haben wir uns für die [Standard & Poor's 500 (https://www.kaggle.com/camnugent/sandp500) entschieden. Der Datensatz beinhaltet die historischen Daten von Aktienwerten der 500 wertvollsten Unternehmen der USA. Aus dem Datensatz kann man die konjunkturelle Lage der USA ableiten.
+Zur Widerspiegelung der Wirtschaftslage haben wir uns für die [Standard & Poor's 500](https://www.kaggle.com/camnugent/sandp500) entschieden. Der Datensatz beinhaltet die historischen Daten von Aktienwerten der 500 wertvollsten Unternehmen der USA. Aus dem Datensatz kann man die konjunkturelle Lage der USA ableiten.
 
 | Open | High | Low Close | Volume | Name |
 | -----:|-----:|-----:|-----:|-----:|
