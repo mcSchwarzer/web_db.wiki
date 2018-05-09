@@ -1,3 +1,5 @@
+## Umwandlung in eine .json-Datei
+Der UFO-Datensatz war in einem .csv-Format vorhanden, war aber beschädigt, da er in einigen Zeilen eine Datenspalte zu viel beihnaltete. Der Einfachheit halber haben wir diese fehlerhaften Datensätze vernachlässigt bzw. haben diese entfernt. Daraufhin wurde die reparierte Datendatei in eine .json-Datei umformattiert, was keinen speziellen Grund hat, nur der Erfahrung der Gruppenmitglieder mit diesem Format. Dazu wurde ein Online-Formatter verwendet: https://www.freeformatter.com/batch-formatter.html Die Datei die dieser erstellt finden Sie unter: https://drive.google.com/open?id=1eSVekQTN42jVxzbF8riCtnvnrrtH61Fl oder die Datei Batchausfuehrung/src/fulldata.json.zip, die Sie bitte zunächst entpacken müssen.
 
 ## ufo_location_correction.py
 Von den ca. 88000 UFO-Datensätzen waren ca. 12600 Einträge ohne "country"- und "state"-Attribute. Somit waren diese fehlerhaft und nur begrenzt geeignet zur Visualisierung der Daten. Das state.py Skript sucht nach Einträgen, welche keinen Staate oder Land eingetragen haben. In dem Falle, dass ein Eintrag gefunden wird und dieser einen Geopoint hinterlegt hat, wird über die [Python Reverse Geocoder Bibliothek](https://github.com/thampiman/reverse-geocoder) der volle Staatsname, sowie das Kürzel des Staates und der Landesname ermittelt. Diese Bibliothek kann mithilfe von Latitude und Longitude standortbezogene Informationen abrufen. 
@@ -32,7 +34,3 @@ In diesem Java Code befinden sich verschiedene Methoden die verwendet wurden um 
 
 ## ufo_empty_country_and_state_counter.py
 Dieses Python-Skript dient dazu die Datensätze mit fehlerhaften "Country" Attribut zu zählen. Dies dient zum Vorher/Nachher-Vergleich von den verarbeiteten/nicht verarbeiteten UFO Daten. Das Skript ließt die beiden Dateien ein und iteriert durch diese.
-
-
-
-
