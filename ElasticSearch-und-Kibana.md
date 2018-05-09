@@ -33,7 +33,7 @@ Um die relevanten Daten einzuspeisen folgen Sie bitte folgenden Anweisungen:
 }
 ```
 - Drogendaten:
-```python
+```javascript
 PUT /drug_poisining_mortality_usa
 {
     "mappings" : {
@@ -72,7 +72,23 @@ PUT /correlation_drugs
         "properties" : {
             "State" : { "type" : "keyword" },
             "Correlation-Coefficient" : { "type" : "double" },
-"location" : { "type" : "geo_point" }
+            "location" : { "type" : "geo_point" }
+        }
+      }
+    }
+}
+```
+- S&P 500 Korrelation mit UFO-Daten
+```
+PUT /corell_ufo_sandp
+{
+
+    "mappings" : {
+      "doc": {
+        "properties" : {
+            "average_month": { "type": "double"},
+            "ufo_sightings_count": { "type": "integer" },
+            "month": {"type": "date", "format": "yyyy/MM"}
         }
       }
     }
