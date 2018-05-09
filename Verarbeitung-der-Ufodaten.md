@@ -23,9 +23,11 @@ Anschließend werden die Daten wieder in JSON-Format in eine neue Datei geschrie
 Mit dem Skript können 10871 der 12600 Fehlerhaften Datensätze korrigiert werden. Die restlichen Datensätze besitzen keine Geolocation, weshalb diese nicht verbessert werden können.
 
 ## data_formatter.java
-### processUfoData()
-Die Methode ```processUfoData()``` ließt die UFO-Daten ein und iteriert durch diese. Für jedes Sichtungsobjekt wird das Attribut "datetime" geteit in zwei separate Attribute "date" und "time" getrennt. Zusätzlich wird der Geopoint umformatiert, sodass Elasticsearch diesen erkennt. 
-Weiterhin werden Fehler im Datensatz behoben. Dazu zählen die Korrektur von dem Attribute "time", sowie der Geopoint. Bei dem Attribut "time" existieren einige Datensätze die "24:00" beinhalten. Dies wird nicht von Elasticsearch akzeptiert. "24:00" wird in "0:00" umbenannt. Eine Hand von Datensätzen besitzt zudem Buchstaben im Geopoint. Mit der Methode werden diese gelöscht.
+### addStatenames()
+Diese Methode fügt die ausgeschriebenen Staatennamen in den Datensatz ein. Das hilft der bei Korrelation mit Datensätzen, bei denen nur der ausgeschriebene Name vorhanden ist. Dabei existiert eine Datei, die die Abkürzungen jeweils in die ausgeschriebene Namen konvertieren kann.
+
+### repairdates()
+In einigen Ufo-Sichtungen ist die Sichtungsuhrzeit 24:00 Uhr, was genau genommen keine Uhrzeit ist. Da diese Uhrzeit Interpretationsspielraum bietet setzen wir die Uhrzeit auf 00:00 Uhr des selben Tages.
 
 ### toNdJson()
 In diesem Java Code befinden sich verschiedene Methoden die verwendet wurden um Datensätze zu verarbeiten. Eine grundlegende Methode ist `toNdJson()`. Diese Methode wandelt ein JSON-Array in ein NDJSON um. Dabei wird jedes Objekt, also jeder Eintrag, eingelesen und in eine neue Datei geschrieben. Vor jedes Objekt wird noch zusätzlich eine Indexzeile gesetzt, welche die ID sowie den Schemanamen enthält: ```{"index":{"_index":"ufo_data","_id":5}}``` Das Schema wird festgelegt mit Hilfe von Elasticsearch und Kibana.
