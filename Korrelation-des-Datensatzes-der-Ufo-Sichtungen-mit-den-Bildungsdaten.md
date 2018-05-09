@@ -3,3 +3,27 @@ Angesichts der Tatsache, dass online nur sehr wenige, geringfügig repräsentati
 
 ## Erste Überprüfung des Datensatzes
 Zunächst wurde zur groben visuellen Überprüfung der Qualität der Daten eine Umformatierung des Datensatzes zuerst mit einem [Online-Converter](http://www.convertcsv.com/csv-to-json.htm) von einer CSV-Datei (Most-Recent-Cohorts-Scorecard-Elements.csv) in das Json-Format (edu_data.json), daraufhin mithilfe der selbst geschriebenen Klasse ```ToNdJson.java``` in das ND-Json-Format (education_data.json) vollzogen. Der Datensatz beinhaltet zwar nicht all zu viele Einträge, dafür aber viele Attribute. In der Umformatierung zum ND-Json-Format wurde der Übersichtlichkeit und der Vereinfachung beim Import in Kibana halber 87 der 122 Attribute entfernt.
+
+Schließlich wird in der Konsole von Kibana folgendes Schema angelegt:
+```javascript
+PUT /education_data
+{
+  "mappings": {
+    "doc":{
+      "properties": {
+        "CITY":{"type": "keyword"},
+        "STABBR":{"type": "keyword"},
+        "ACTCMMID":{"type": "double"},
+        "SAT_AVG":{"type": "double"}
+      }
+    }
+  }
+}
+```
+Die ND-Json-Datei wird über Curl eingefügt:
+```javascript
+curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/edu_data_refined/doc/_bulk?pretty" --data-binary @PFAD_ZUM_EDU_DATENSATZ_IN_NDJSON
+```
+Nun kann man sich die durchschnittlichen SAT- & ACT-Scores ansehen. In diesem Fall wurden die beiden Daten
+Die Daten scheinen nach visueller Überprüfung zu stimmen.
+## 
