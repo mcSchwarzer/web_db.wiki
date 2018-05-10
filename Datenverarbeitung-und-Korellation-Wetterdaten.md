@@ -112,11 +112,12 @@ Mit folgendem Curl-Befehl werden die Daten dann an elasticSearch übermittelt:
 curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/weather_sightings_per_day/doc/_bulk?pretty" --data-binary @PFAD_ZUM_Wetter_DATENSATZ_IN_NDJSON  
 ```
 
-![Visualisierung Donner und UFO sightings](https://github.com/mcSchwarzer/web_db/blob/master/others/b.png)
+![Visualisierung Donner und UFO sightings](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_35_20-Korellation%20Donner%20-%20Kibana.png)
 
-![Visualisierung Hagel und UFO sightings](https://github.com/mcSchwarzer/web_db/blob/master/others/b.png)
+![Visualisierung Hagel und UFO sightings](
+https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_35_38-Korellation%20Sturm%20-%20Kibana.png)
 
-![Visualisierung der drei stärksten Korellationen](https://github.com/mcSchwarzer/web_db/blob/master/others/b.png)
+![Visualisierung der drei stärksten Korellationen](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_34_31-DonnerSturmRegen_Korellation_ufo%20-%20Kibana.png)
 
 
 
