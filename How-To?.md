@@ -17,3 +17,5 @@ Dabei wird ein Docker-Container heruntergeladen und zum Laufen gebracht, der Kib
 Außerdem werden die zuvor in ein nd-Json-Format umgewandelten Datensätze direkt in ElasticSearch eingelesen.
 Sie können nun Kibana unter [localhost:5601](localhost:5601) erreichen und Visualisierungen der Datensätze vornehmen.
 Dabei müssen nur noch die Indizes in Kibana angelegt werden, welche direkt vorgeschlagen werden und übernommen werden können.
+
+3. Zum Abschluss ist auch die manuelle Verarbeitung der Wetterdaten über das Skript  [correlate_weather.sh] möglich. Da diese Ausführung relativ viel Zeit und Speicherplatz benötigt, haben wir diesen Verarbeitungsschritt separiert. Bevor das Skript gestartet werden kann müssen die Wetterdaten (ca. 5 GB) heruntergeladen werden und in dem Verzeichnis "web_db/Batch-Ausfuehrung/src/csv_dir" abgelegt werden. Nun kann das Skript gestartet werden. Die Wetterdaten müssen aus Google Drive heruntergeladen werden ( [HIER](https://drive.google.com/drive/folders/1AFbcxVE_F05iiHcnh1yZ9EOgkkQ184uB?usp=sharing) )
