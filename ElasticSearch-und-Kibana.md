@@ -3,7 +3,7 @@ Elasticsearch ist eine auf Apache Lucene basierende Suchengine, die Daten in seh
 
 
 Elasticsearch und Kibana helfen zur Visualisierung und letztlich Datenauswertung.
-Um die relevanten Daten einzuspeisen werden folgende Anweisungen verfolgt, die automatisiert in Shell-Dateien ausgeführt werden (siehe Kapitel How To?):
+Um die relevanten Daten einzuspeisen werden folgende Anweisungen verfolgt, die automatisiert in Shell-Dateien ausgeführt werden (siehe Kapitel [[How To?]]):
 
 ### 1. Benötigte Datensätze
 - Ufo-Daten: https://drive.google.com/open?id=10HeQoiRNwehCb2e0Y-SB2FteJUJvhXcQ
