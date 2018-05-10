@@ -131,6 +131,7 @@ Wie oben bereits erläutert sind auch hier die saisonalen Schwankungen gut zu er
 ## Korrelation mittels Korrelationskoeffizient
 Die Korrelationen wurden zunächst visuel betrachtet. Jetzt wird mit dem Korrelationskoeffizient der mathematische Wert für die Korrelation berechnet. Es wird numpy verwendet. 
 Es ergeben sich folgende Koeffizienten für die tägliche Korrelation: 
+
 | Wetterereignis | Korrelationskoeffizient |
 | --- | --- |
 | Donner | 0.23520518 |
