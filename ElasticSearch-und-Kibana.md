@@ -1,5 +1,7 @@
 ### Elasticsearch
-Elasticsearch ist eine auf Apache Lucene basierende Suchengine, die Daten in sehr effizienten Datenstrukturen z.B. KDB trees speichert und somit sehr schnelle Zugriffe auf bestimmte Daten ermöglicht. Erreicht wird dies unter Anderem mit dem benötigten Datenformat(NDJSON), welches für jedes JSON Objekt einen Index und den Namen eines Schemas beinhaltet. Schematas können sowohl dynamisch als auch manuell angelegt werden. Dazu muss man über die REST 
+Elasticsearch ist eine auf Apache Lucene basierende Suchengine, die Daten in sehr effizienten Datenstrukturen z.B. KDB-trees speichert und somit sehr schnelle Zugriffe auf bestimmte Daten ermöglicht. Erreicht wird dies unter Anderem mit dem benötigten Datenformat(NDJSON), welches für jedes JSON Objekt einen Index und den Namen eines Schemas beinhaltet. Schemata können sowohl dynamisch als auch manuell angelegt werden. Dazu muss man über die REST Schnittstelle ein Schema definieren (siehe unten). Dabei gilt es festzulegen welche Datentypen die Attribute besitzen, welche Namen die Attribute haben und was für komplexere Datentypen benötigt werden. Dadurch kann Elasticsearch entsprechende Speicherstrukturen anlegen, sodass die Suche möglichst effizient ablaufen kann. Datentypen wie geopoints und dates werden von Elasticsearch unterstützt. 
+
+Kibana ist eine Webanwendung die auf Elasticsearch aufbaut und eine Weboberfläche für die Darstellung von Daten bereitstellt. Somit können auch komplexere Graphiken wie z.B. Heatmaps in relativ kurzer Zeit erstellt werden. Voraussetzung ist allerdings immer das die Daten bei Elasticsearch eingepflegt worden sind und eine Index über einem oder mehreren Datenbeständen erstellt wurde.  
 
 
 Elasticsearch und Kibana helfen zur Visualisierung und letztlich Datenauswertung.
@@ -175,7 +177,7 @@ PUT /weather_per_quarter
 }
 
 ```
-
+- Wetterdaten pro Tag
 ```javascript
 PUT /weather_sightings_per_day
 {
