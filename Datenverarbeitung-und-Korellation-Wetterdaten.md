@@ -101,7 +101,8 @@ PUT /weather_sightings_per_day
 
 Es wird also ein Schema für die Visualisierung für jeden Tag und ein Schema für die Visualisierung pro Quartal angelegt.
 
-Mit folgendem Curl-Befehl werden die Daten dann an elasticSearch übermittelt
+Mit folgendem Curl-Befehl werden die Daten dann an elasticSearch übermittelt:
+curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/weather_sightings_per_day/doc/_bulk?pretty" --data-binary @PFAD_ZUM_Wetter_DATENSATZ_IN_NDJSON
 
 
 
