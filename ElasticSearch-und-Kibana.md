@@ -20,8 +20,7 @@ Um die relevanten Daten einzuspeisen werden folgende Anweisungen verfolgt, die a
     "mappings" : {
       "doc": {
         "properties" : {
-            "date" : { "type" : "date",  "format": "MM/dd/yyyy"},
-            "time" : { "type" : "date",  "format": "hour_minute"},
+            "datetime" : { "type" : "date",  "format": "MM/dd/yyyy HH:mm"},
             "city" : { "type" : "keyword"},
             "state" : { "type" : "keyword" },
             "country" : { "type" : "keyword" },
