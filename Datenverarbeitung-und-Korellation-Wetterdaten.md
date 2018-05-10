@@ -29,13 +29,16 @@ Folgende Anpassungen müssen zunächst gemacht werden, damit der Datensatz für 
 
 ### 1. Extraktion der Daten
 Für dieses Problem gibt es ein Feature von Kaggle.com mit welchem man sich einige Arbeit sparen kann. Wie im Kernel (KERNEL) zu sehen ist, hat der Kaggle-Kernel die Bibliothek "bq_helper" mit welcher man über einen DataBaseHelper-Objekt SQL-Queries auf csv-Dateien schicken kann. Folgendes SQL-Statement wurde verwendet um die Daten zunächst zu extrahieren:
+ ```javascript
 "SELECT stn AS stationenNummerW,year AS jahr,mo AS monat,da AS tag,temp AS temperatur,fog AS nebel,rain_drizzle AS nieselRegen,snow_ice_pellets AS schneeEis,hail AS hagel,thunder AS donner,tornado_funnel_cloud as tornadoWolke FROM `bigquery-public-data.noaa_gsod.gsod1970`"
-
+ ```
 Da für jedes Jahr ein eigener Datensatz vorliegt wird das Statement auf jede Datei angewendet von 1975 bis heute. Nun haben wir alle Daten von allen Wetterstationen weltweit. Die Beschränkung auf die USA wird im nächsten Schritt ausgeführt.
 
 ### 2. Wetterstationen 
 Zunächst wird wie oben beschrieben der Datensatz extrahiert mit folgendem SQL-Statement:
-SELECT usaf AS stationenNummerS, lat As latitude, lon AS longitude FROM `bigquery-public-data.noaa_gsod.stations` WHERE country = 'US' AND lat IS NOT NULL AND lon IS NOT NULL AND NOT (lat = 0.0 AND lon = 0.0) ORDER BY usaf
+ ```javascript
+SELECT usaf AS stationenNummerS, lat As latitude, lon AS longitude FROM `bigquery-public-data.noaa_gsod.stations` WHERE country = 'US' AND lat IS NOT NULL AND lon IS NOT NULL AND NOT (lat = 0.0 AND lon = 0.0) ORDER BY usaf  
+```
 Durch das Statement werden alle Stationen aus den USA herausgesucht und nicht valide Einträge werden entfernt. Ein weiteres Problem welches zu diesem Zeitpunkt noch nicht entdeckt wurde, ist dass es verhältnismäßig viele Einträge mit der Stationennummer 999999 gibt. Dies wird im Folgenden programmatisch gelöst.
 
 Da das Mappen der Stationennummern einer Join-Operation gleicht, könnte man das Matchen der Stationennummern aus den beiden Datensätzen in dem Kaggle-Kernel ausführen. Bei kleineren Datensätzen ist das auch möglich, allerdings reicht das memory limit nicht aus um dies auch bei großen Datensätzen zu tun. Der Join wird also programmatisch mittels Java ausgeführt. 
@@ -45,6 +48,7 @@ Die Wetterdaten liegen zu Beginn in tausendfacher Form für jeden Tag vor, deswe
 
 # Visualisierung 
 Da für die Visualisierung Kibana verwendet wird, muss der fertige Datensatz in ein NDJSON Format umformiert werden, ein Schema bei elasticSearch angelegt werden und die Daten mittels Curl-Befehl zu elasticSearch gesendet werden. Das verwendete Schema sieht wie folgt aus: 
+ ```javascript
 PUT /weather_per_quarter
 {
   "mappings": {
@@ -76,6 +80,8 @@ PUT /weather_per_quarter
     }
   }
 }
+ ```
+ ```javascript
 PUT /weather_sightings_per_day
 {
   "mappings": {
@@ -98,11 +104,13 @@ PUT /weather_sightings_per_day
     }
   }
 }
-
+ ```
 Es wird also ein Schema für die Visualisierung für jeden Tag und ein Schema für die Visualisierung pro Quartal angelegt.
 
 Mit folgendem Curl-Befehl werden die Daten dann an elasticSearch übermittelt:
-curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/weather_sightings_per_day/doc/_bulk?pretty" --data-binary @PFAD_ZUM_Wetter_DATENSATZ_IN_NDJSON
+ ```javascript
+curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/weather_sightings_per_day/doc/_bulk?pretty" --data-binary @PFAD_ZUM_Wetter_DATENSATZ_IN_NDJSON  
+```
 
 
 
