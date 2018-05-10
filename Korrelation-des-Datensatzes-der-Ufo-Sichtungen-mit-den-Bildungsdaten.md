@@ -28,14 +28,34 @@ Nun kann man die durchschnittlichen SAT- & ACT-Scores in Kibana visualisieren. I
 ![Balkendiagramm SAT/ACT](https://github.com/mcSchwarzer/web_db/blob/master/others/b.png)
 Die Daten scheinen nach visueller Überprüfung zu stimmen.
 
-## Weiterverarbeitung der Bildungsdaten
-### Herausforderungen
+# Weiterverarbeitung der Bildungsdaten
+## Herausforderungen
 Um nun die Ufo-Sichtungen in Relation mit den Bildungsdaten zu bringen, müssen erstmal folgende Erkenntnisse erfolgen:
 * Im Bildungsdatensatz sind im Gegensatz zum Ufodatensatz keine historischen Daten vorhanden, also müssen die Sichtungen pro jeweiligen Ort kumuliert werden.
 * Die Einträge des Bildungsdatensatzes sind zwar städtespezifisch, die Korrelieren muss aber auf staatenspezifisch sein, da in kleineren Kommunen seltenst Hochschulen vorhanden sind.
 * Staaten mit großer Bevölkerungszahl würden im Vergleich mit Staaten mit geringer Bevölkerungszahl auf deutlich mehr Sichtungen kommen, was die Korrelation zwischen der kumulierten Anzahl an Sichtungen und dem durchschnittlichen Bildungsgrad verfälschen würde. Demnach muss die Anzahl der Ufosichtungen pro Staat in Relation mit jeweiligen Bevölkerungszahl gebracht werden. Um Daten zur Demografie der USA zu bekommen, wurde der Datensatz ```DEMOGRAPHICS.csv``` aus einer Sammlung an Datenbeständen (CHSI) des [Centers for Disease Control and Prevention](https://catalog.data.gov/dataset/community-health-status-indicators-chsi-to-combat-obesity-heart-disease-and-cancer) verwendet.
-### Bündelung der benötigten Daten
+## Bündelung der benötigten Daten
 Um nun alle benötigten Daten jeweils in nötiger Relation zueinander gesetzt zu bündeln, werden in der Klasse ```demografie_rechner.java``` zusammengebracht, verarbeitet und die erwünschten Kennzahlen in die neue Datei ```sichtungen_bildung.csv``` geschrieben:
+
 | Staat | Bevoelkerung | Ufo-Sichtungen | Ufo-Sichtungen pro 10.000 Einwohner | Durchschnittlicher SAT-Score | Durchschnittlicher ACT-Score |
 | -----:|-----:|-----:|-----:|-----:|-----:|
 | ... | ... | ... | ... | ... | ... | ... |
+
+# Vorgehen und Auswertung
+## Vorgehen bei der Auswertung
+Da nun alle benötigten Informationen gebündelt sind, können diese nun mithilfe von NumPy miteinander korreliert werden lassen. In ```edu_correlation.py``` wird dies gemacht. Da in Alaska gar keine und in Hawaii nur sehr wenige Sichtungen stattfanden, wurde anfangs alle Staaten hinzugefügt, die beiden aber schrittweise entfernt. Die Ergebnisse, also die Korrelationskoeffizienten zwischen dem durchschnittlichen Bildungsniveau in Form der durchschnittlichen SAT- und ACT-Ergebnisse je Staat und den Ufo-Sichtungen pro 10.000 Einwohner je Staat, werden in die Datei ```Ergebnisse_Korrelation_Edu.txt``` geschrieben.
+## Ergebnisse der Auswertung
+Folgende Korrelationskoeffizienten wurden mittels NumPy ermittelt:
+
+| SAT zu Ufo-Sichtungen | ACT zu Ufo-Sichtungen | SAT zu Ufo-Sichtungen ohne Alaska | ACT zu Ufo-Sichtungen ohne Alaska | SAT zu Ufo-Sichtungen ohne Alaska und Hawaii | ACT zu Ufo-Sichtungen ohne Alaska und Hawaii |
+| -----:|-----:|-----:|-----:|-----:|-----:|
+| -0.03769507 | -0.06683018 | -0.15790117 | -0.18269223 | -0.19003445 | -0.26994778 |
+
+Es ist zwar eine leichte Erhöhung nach dem Entfernen von Alaska und Hawaii zu erkennen, dennoch kann man nicht von einer Korrelation sprechen.
+Mithilfe von Kibana kann man die fehlende Korrelation visuell nachvolliehen:
+![Korrelation alle Staaten](https://github.com/mcSchwarzer/web_db/blob/master/others/Bild1.png)
+Ohne Alaska und Hawaii sieht es wie folgt aus:
+![Korrelation ohne A&H](https://github.com/mcSchwarzer/web_db/blob/master/others/Bild2.png)
+
+# Kritisches Fazit
+Schlussendlich kann man von keiner Korrelation zwischen den durchschnittlichen SAT- & ACT-Scores und den in Relation mit der Bevölkerungsanzahl gesetzten Ufo-Sichtungen reden. Leider wurden keine anderen Bildungs-Datensätze als diese, welche den Ansprüchen der Korrelation entsprechen, gefunden. Eventuell hätte ein passenderer Datensatz womöglich eine höhere Korrelation aufgewiesen.
