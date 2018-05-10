@@ -13,3 +13,7 @@
 ## Drogentote
 ### Dogentote USA Entwicklung
 ![Drogentote USA Entwicklung](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_34_59-Drug%20Mortality%20Development%20-%20Kibana.png)
+
+
+## Wetterereignisse 
+![Donneraufkommen und UFO-Sichtungen](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_32_09-Amount%20UFO%20sightings%20by%20country%20_wo%20USA%20-%20Kibana.png)
