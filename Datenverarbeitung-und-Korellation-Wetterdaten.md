@@ -18,7 +18,7 @@ Im Folgenden entsprechen also die "Wetter-Daten" folgenden 6 Wetterereignisse:
 Zum besseren Verständnis wird zusätzlich im Folgenden das Wording etwas angepasst zu: Nebel, Nieselregen, Schnee, Hagel, Donner und Tornadowolken. Im späteren Verlauf werden noch Abkürzungen eingeführt um die Größe der NDJSON Datein zu verringern (n,nr,s,h,d,tw).
 
 ## Datenursprung 
-Der Datensatz, der verwendet wird, entstammt von dem National Oceanic and Atmospheric Administration (NOAA) und beinhaltet die oben gezeigten Daten zwischen den Jahren 1929 und heute. Gefunden haben wir den Datensatz auf Kaggle ( https://www.kaggle.com/noaa/gsod ). 
+Der Datensatz, der verwendet wird, entstammt von dem National Oceanic and Atmospheric Administration ( http://www.noaa.gov ) und beinhaltet die oben gezeigten Daten zwischen den Jahren 1929 und heute. Gefunden haben wir den Datensatz auf Kaggle ( https://www.kaggle.com/noaa/gsod ). 
 
 
 ## Datenverarbeitung 
@@ -43,6 +43,8 @@ Da das Mappen der Stationennummern einer Join-Operation gleicht, könnte man das
 ### 3. Aufsummieren pro Periode
 Die Wetterdaten liegen zu Beginn in tausendfacher Form für jeden Tag vor, deswegen werden die Daten jetzt zusammengefasst 1. pro tag und 2. pro Qurtal. 
 
+# Visualisierung 
+Da für die Visualisierung Kibana verwendet wird, muss der fertige Datensatz in ein NDJSON Format umformiert werden, ein Schema bei elasticSearch angelegt werden und die Daten mittels Curl-Befehl zu elasticSearch gesendet werden. Das verwendete Schema sieht wie folgt aus: 
 
 
 
