@@ -3,7 +3,7 @@
 ![UFO Sichtungen nach Land ohne USA](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_32_09-Amount%20UFO%20sightings%20by%20country%20_wo%20USA%20-%20Kibana.png)
 ### UFO Sichtungen nach Land mit USA
 ![UFO Sichtungen nach Land mit USA](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_32_57-Amount%20UFO%20sightings%20by%20country%20_w%20USA%20-%20Kibana.png)
-### UFO Sichtungen nach Staat in den USA
+### UFO Sichtungen nach Staat in den USA (10 Staaten mit meisten Sichtungen)
 ![UFO Sichtungen nach Staat in den USA](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_39_06-UFO%20Sighting%20amount%20per%20state%20(10%20Biggest%20Ones)%20-%20Kibana.png)
 ### UFO Sichtungen Heat Map USA
 ![UFO Sichtungen Heat Map USA](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_38_09-UFO%20-%20Sichtungen%20MAP%20-%20Kibana.png)
