@@ -17,7 +17,7 @@
  	 
 [[Korrelation der UFO Daten mit Drogentoten]]
  	 
-[[Datenverarbeitung und Korellation Wetterdaten]]
+[[Datenverarbeitung und Korrelation Wetterdaten]]
  	 
 [Korrelation der UFO Daten mit S&P 500](https://github.com/mcSchwarzer/web_db/wiki/Korrelation-der-UFO-Daten-mit-S&P-500)
  	 
