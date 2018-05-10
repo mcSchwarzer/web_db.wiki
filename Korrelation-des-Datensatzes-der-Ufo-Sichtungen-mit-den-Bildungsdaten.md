@@ -1,7 +1,7 @@
 # Einführung
 Angesichts der Tatsache, dass online nur sehr wenige, geringfügig repräsentative Datensätze zu finden sind, wurde ein [Datensatz der College Scorecard](https://catalog.data.gov/dataset/college-scorecard) verwendet. Der Datensatz zur College Scorecard beinhaltet umfangreiche Informationen zu allen amerikanischen Hochschulen und Universitäten, den jeweiligen Studenten und zum Studium Bewerbenden, usw. Für diese Auswertung sind lediglich die durchschnittlichen Ergebnisse von den zwei renommierten Uni-Eignungstests Scholastic Assessment Test (SAT) und American College Test (ACT) aus dem Jahre **XXX** relevant, im Datensatz als ```SAT_AVG``` und ```ACTCMMID``` benannt. 
 
-## Erste Überprüfung des Datensatzes
+# Erste Überprüfung des Datensatzes
 Zunächst wurde zur groben visuellen Überprüfung der Qualität der Daten eine Umformatierung des Datensatzes zuerst mit einem [Online-Converter](http://www.convertcsv.com/csv-to-json.htm) von einer CSV-Datei (Most-Recent-Cohorts-Scorecard-Elements.csv) in das Json-Format (edu_data.json), daraufhin mithilfe der selbst geschriebenen Klasse ```ToNdJson.java``` in das ND-Json-Format (education_data.json) vollzogen. Der Datensatz beinhaltet zwar nicht all zu viele Einträge, dafür aber viele Attribute. In der Umformatierung zum ND-Json-Format wurde der Übersichtlichkeit und der Vereinfachung beim Import in Kibana halber 87 der 122 Attribute entfernt.
 
 Schließlich wird in der Konsole von Kibana folgendes Schema angelegt:
@@ -52,7 +52,7 @@ Folgende Korrelationskoeffizienten wurden mittels NumPy ermittelt:
 | -0.03769507 | -0.06683018 | -0.15790117 | -0.18269223 | -0.19003445 | -0.26994778 |
 
 Es ist zwar eine leichte Erhöhung nach dem Entfernen von Alaska und Hawaii zu erkennen, dennoch kann man nicht von einer Korrelation sprechen.
-Mithilfe von Kibana kann man die fehlende Korrelation visuell nachvolliehen:
+Mithilfe von Kibana kann man die fehlende Korrelation visuell nachvolliehen. In dieser Darstellung müsste bei einer Korrelation von 1 oder -1 eine Gerade entstehen, was allerdings nicht vorhanden ist:
 ![Korrelation alle Staaten](https://github.com/mcSchwarzer/web_db/blob/master/others/Bild1.png)
 Ohne Alaska und Hawaii sieht es wie folgt aus:
 ![Korrelation ohne A&H](https://github.com/mcSchwarzer/web_db/blob/master/others/Bild2.png)
