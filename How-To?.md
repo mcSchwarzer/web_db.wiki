@@ -14,5 +14,5 @@ Vorraussetzung dafür ist [Docker](https://www.docker.com) und [curl](https://gi
 
 Dabei wird ein Docker-Container heruntergeladen und zum Laufen gebracht, der Kibana und ElasticSearch beinhaltet.
 Außerdem werden die zuvor in ein nd-Json-Format umgewandelten Datensätze direkt in ElasticSearch eingelesen.
-Sie können nun Kibana unter localhost:5601 erreichen und Visualisierungen der Datensätze vornehmen.
+Sie können nun Kibana unter [localhost:5601](localhost:5601) erreichen und Visualisierungen der Datensätze vornehmen.
 Dabei müssen nur noch die Indizes in Kibana angelegt werden, welche direkt vorgeschlagen werden und übernommen werden können.
