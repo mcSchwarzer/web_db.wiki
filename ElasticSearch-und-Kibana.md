@@ -4,7 +4,7 @@ Elasticsearch ist eine auf Apache Lucene basierende Suchengine, die Daten in seh
 Kibana ist eine Webanwendung die auf Elasticsearch aufbaut und eine Weboberfläche für die Darstellung von Daten bereitstellt. Somit können auch komplexere Graphiken wie z.B. Heatmaps in relativ kurzer Zeit erstellt werden. Voraussetzung ist allerdings immer das die Daten bei Elasticsearch eingepflegt worden sind und eine Index über einem oder mehreren Datenbeständen erstellt wurde.  
 
 
-Elasticsearch und Kibana helfen zur Visualisierung und letztlich Datenauswertung.
+Allgemein sind Elasticsearch und Kibana eine große Hilfe zur Visualisierung und letztlich Datenauswertung.
 Um die relevanten Daten einzuspeisen werden folgende Anweisungen verfolgt, die automatisiert in Shell-Dateien ausgeführt werden (siehe Kapitel [[How To?]]):
 
 ### 1. Benötigte Datensätze
