@@ -1,0 +1,49 @@
+## Struktur der Wetter-Daten
+Die Wetterdaten liegen in sehr umfangreicher Form vor und beinhalten Daten von über 9000 Wetterstationen weltweit. Jeder Datensatz beinhaltet folgende Daten: 
+
+| stn | wban | year | mo | da | temp | count_temp | dewp | count_dewp | slp | count_slp | visib | count_visib | mxpsd | gust | max | flag_max | min | flag_min | prcp | flag_prcp | sndp | fog | rain_drizzle | snow_ice_pellets | hail | thunder | tornado_funnel_cloud | 
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
+| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+
+Grundsätzlich kann man beinahe alle diese Wettermessungen verwenden, um einen Zusammenhang mit UFO - Sichtungen zu überprüfen. Da UFO-Sichtungen allerdings seltene und besondere Ereignisse sind, haben wir uns dazu entschieden bei den Wetter-Daten auf bestimmte Wetterereignisse bzw. Wetterphänomene zu beschränken. 
+
+Im Folgenden entsprechen also die "Wetter-Daten" folgenden 6 Wetterereignisse:
+1. fog
+2. rain_drizzle
+3. snow_ice_pellets
+4. hail
+5. thunder
+6. tornado_funnel_cloud
+
+Zum besseren Verständnis wird zusätzlich im Folgenden das Wording etwas angepasst zu: Nebel, Nieselregen, Schnee, Hagel, Donner und Tornadowolken. Im späteren Verlauf werden noch Abkürzungen eingeführt um die Größe der NDJSON Datein zu verringern (n,nr,s,h,d,tw).
+
+## Datenursprung 
+Der Datensatz, der verwendet wird, entstammt von dem National Oceanic and Atmospheric Administration (NOAA) und beinhaltet die oben gezeigten Daten zwischen den Jahren 1929 und heute. Gefunden haben wir den Datensatz auf Kaggle ( https://www.kaggle.com/noaa/gsod ). 
+
+
+## Datenverarbeitung 
+Folgende Anpassungen müssen zunächst gemacht werden, damit der Datensatz für Korellation und Visualisierung verwendet werden kann:
+1. Nur die relevanten Daten müssen extrahiert werden
+2. Stationencodes müssen mit den Stationen gematched werden
+3. Tägliche Wetterstationsdaten müssen aufsummiert werden je Periode
+
+### 1. Extraktion der Daten
+Für dieses Problem gibt es ein Feature von Kaggle.com mit welchem man sich einige Arbeit sparen kann. Wie im Kernel (KERNEL) zu sehen ist, hat der Kaggle-Kernel die Bibliothek "bq_helper" mit welcher man über einen DataBaseHelper-Objekt SQL-Queries auf csv-Dateien schicken kann. Folgendes SQL-Statement wurde verwendet um die Daten zunächst zu extrahieren:
+"SELECT stn AS stationenNummerW,year AS jahr,mo AS monat,da AS tag,temp AS temperatur,fog AS nebel,rain_drizzle AS nieselRegen,snow_ice_pellets AS schneeEis,hail AS hagel,thunder AS donner,tornado_funnel_cloud as tornadoWolke FROM `bigquery-public-data.noaa_gsod.gsod1970`"
+
+Da für jedes Jahr ein eigener Datensatz vorliegt wird das Statement auf jede Datei angewendet von 1975 bis heute. Nun haben wir alle Daten von allen Wetterstationen weltweit. Die Beschränkung auf die USA wird im nächsten Schritt ausgeführt.
+
+### 2. Wetterstationen 
+Zunächst wird wie oben beschrieben der Datensatz extrahiert mit folgendem SQL-Statement:
+SELECT usaf AS stationenNummerS, lat As latitude, lon AS longitude FROM `bigquery-public-data.noaa_gsod.stations` WHERE country = 'US' AND lat IS NOT NULL AND lon IS NOT NULL AND NOT (lat = 0.0 AND lon = 0.0) ORDER BY usaf
+Durch das Statement werden alle Stationen aus den USA herausgesucht und nicht valide Einträge werden entfernt. Ein weiteres Problem welches zu diesem Zeitpunkt noch nicht entdeckt wurde, ist dass es verhältnismäßig viele Einträge mit der Stationennummer 999999 gibt. Dies wird im Folgenden programmatisch gelöst.
+
+Da das Mappen der Stationennummern einer Join-Operation gleicht, könnte man das Matchen der Stationennummern aus den beiden Datensätzen in dem Kaggle-Kernel ausführen. Bei kleineren Datensätzen ist das auch möglich, allerdings reicht das memory limit nicht aus um dies auch bei großen Datensätzen zu tun. Der Join wird also programmatisch mittels Java ausgeführt. 
+
+### 3. Aufsummieren pro Periode
+Die Wetterdaten liegen zu Beginn in tausendfacher Form für jeden Tag vor, deswegen werden die Daten jetzt zusammengefasst 1. pro tag und 2. pro Qurtal. 
+
+
+
+
+  
