@@ -1,4 +1,4 @@
-Die es in eine Nussschale zu packen:
+Um das Ganze noch mal zusammen zu fassen:
 
 * Drogentote und UFO Sichtungen korrelieren schwach
 * S&P 500 und UFO Daten korrelieren schwach
