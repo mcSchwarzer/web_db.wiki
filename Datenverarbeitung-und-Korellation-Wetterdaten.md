@@ -111,12 +111,19 @@ Mit folgendem Curl-Befehl werden die Daten dann an elasticSearch übermittelt:
  ```javascript
 curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/weather_sightings_per_day/doc/_bulk?pretty" --data-binary @PFAD_ZUM_Wetter_DATENSATZ_IN_NDJSON  
 ```
+## Darstellung und visuelle Korellation
 
+### Korellation von Donner und UFO sightings: 
 ![Visualisierung Donner und UFO sightings](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_35_20-Korellation%20Donner%20-%20Kibana.png)
+Wie in der Dartellung aus Kibana zu erkennen ist, besteht eine gewisse Korellation zwischen den beiden Datensätzen. In dem Zeitausschnitt, der dargestellt wird, haben beide Funktionen gemeinsame lokale Maxima an ungefähr den selben Stellen und lokale Minima bestehen ebenfalls und ungefähr den gleiche Abschnitten. Man kann hier also sehen, dass die beide Funktionen einer ähnlichen saisonalen Schwankung ausgesetzt sind. 
 
+### Korellation von Hagel und UFO sightings: 
 ![Visualisierung Hagel und UFO sightings](
 https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_35_38-Korellation%20Sturm%20-%20Kibana.png)
+Wie oben bereits erläutert sind auch hier die saisonalen Schwankungen gut zu erkennen. Jeweils Maximum und Minimun liegen fast immer in dem gleichen Zeitabschnitt. Zwischen den Extrempunkten treffen sich die Funktionen fast immer.
 
+
+### Die 3 stärksten Korellationen:
 ![Visualisierung der drei stärksten Korellationen](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_34_31-DonnerSturmRegen_Korellation_ufo%20-%20Kibana.png)
 
 
