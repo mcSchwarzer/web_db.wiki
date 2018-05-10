@@ -2,7 +2,7 @@ Um die Korrelation manuell durchführen zu können, wird der Ordner [Batch-Ausf�
 
 1. Führen Sie bitte in einer Shell das Skript [correlate.sh](https://github.com/mcSchwarzer/web_db/blob/master/Batch-Ausfuehrung/correlate.sh) mit dem Befehl aus:
 
-```bash correlate.sh```
+     ```bash correlate.sh```
 
 Sie finden nun alle ausgerechneten Korrelationskoeffizienten im Ordner [docs](https://github.com/mcSchwarzer/web_db/blob/master/Batch-Ausfuehrung/docs). Dabei wurde für jede Korrelation eine eigene Datei erstellt. 
 Außerdem wurde aus jeder Datendatei eine nd-json-Datei erstellt. Diese werden nun für den nächsten benötigt.
@@ -10,7 +10,7 @@ Außerdem wurde aus jeder Datendatei eine nd-json-Datei erstellt. Diese werden n
 2. Um nun die Daten in Elasticsearch einzufügen, führen Sie nun bitte das Skript [docker.sh](https://github.com/mcSchwarzer/web_db/blob/master/Batch-Ausfuehrung/docker.sh) aus.
 Vorraussetzung dafür ist [Docker](https://www.docker.com) und [curl](https://github.com/curl/curl/releases/tag/curl-7_59_0). Die lokalen Ports 7200, 7300 und 5601 dürfen nicht anderweitig verwendet werden.
 
-```bash docker.sh```
+     ```bash docker.sh```
 
 Dabei wird ein Docker-Container heruntergeladen und zum Laufen gebracht, der Kibana und ElasticSearch beinhaltet.
 Außerdem werden die zuvor in ein nd-Json-Format umgewandelten Datensätze direkt in ElasticSearch eingelesen.
