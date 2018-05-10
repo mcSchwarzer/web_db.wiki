@@ -1,29 +1,29 @@
-# Allgemeines
+# Grundlagen
+[[Einleitung]]	
+ 	 
+[[ElasticSearch und Kibana]]
 
-[[Home]]
+[[Herausforderungen]]
+ 	 
+[[Erste Schritte]]
+ 	 
+[[Korrelationskoeffizient]]
+ 	 
+# Visualisierungen
+[[Grafische Auswertung der einzelnen Datensätze]]	
+ 	 
+# Korrelieren der Daten
+[[Verarbeitung der Ufodaten]]	
+ 	 
+[[Korrelation der UFO Daten mit Drogentoten]]
+ 	 
+[[Datenverarbeitung und Korellation Wetterdaten]]
+ 	 
+[Korrelation der UFO Daten mit S&P 500](https://github.com/mcSchwarzer/web_db/wiki/Korrelation-der-UFO-Daten-mit-S&P-500)
+ 	 
+[[Korrelation des Datensatzes der Ufo Sichtungen mit den Bildungsdaten]]
+ 	 
+[[How To?]]
 
-[[HowTo: App starten]]
-
-[[HowTo: Datenbank und GraphQLServer starten]]
-
-# Frontend
-
-[[Frontend Frameworks]]
-
-[[Dashboard News Feed]]
-
-[[Artikel öffnen]]
-
-[[Artikel verfassen]]
-
-[[Einstellungen]]
-
-[[Developer Information]]
-
-[[About]]
-
-[[Versteckte Features]]
-
-# Backend
-
-[[GraphQL Motivation und Abfragen]]
+# Abschluss
+[[Fazit]]
