@@ -111,7 +111,9 @@ Mit folgendem Curl-Befehl werden die Daten dann an elasticSearch übermittelt:
  ```javascript
 curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/weather_sightings_per_day/doc/_bulk?pretty" --data-binary @PFAD_ZUM_Wetter_DATENSATZ_IN_NDJSON  
 ```
-## Darstellung und visuelle Korellation
+## Darstellung und visuelle Korrelation
+
+Bei allen Bildern ist auf die Skalierung der Y-Achse zu achten, da die Zahlen teilweise unterschiedliche Größenordnungen annehmen
 
 ### Korellation von Donner und UFO sightings: 
 ![Visualisierung Donner und UFO sightings](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_35_20-Korellation%20Donner%20-%20Kibana.png)
@@ -126,6 +128,26 @@ Wie oben bereits erläutert sind auch hier die saisonalen Schwankungen gut zu er
 ### Die 3 stärksten Korellationen:
 ![Visualisierung der drei stärksten Korellationen](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_34_31-DonnerSturmRegen_Korellation_ufo%20-%20Kibana.png)
 
+## Korrelation mittels Korrelationskoeffizient
+Die Korrelationen wurden zunächst visuel betrachtet. Jetzt wird mit dem Korrelationskoeffizient der mathematische Wert für die Korrelation berechnet. Es wird numpy verwendet. 
+Es ergeben sich folgende Koeffizienten für die tägliche Korrelation: 
+| Wetterereignis | Korrelationskoeffizient |
+| --- | --- |
+| Donner | 0.23520518 |
+| Schnee | -0.10432198 |
+| Tornadowolken | -0.13237962 |
+| Hagel | -0.27812661 |
+| Nebel | -0.29276111 |
+| Nieselregen | 0.36265229 |
 
 
-  
+Korrelationen pro Quartal:
+
+| Wetterereignis | Korrelationskoeffizient |
+| --- | --- |
+| Donner | 0.34551527 |
+| Schnee | -0.11804362 |
+| Tornadowolken | -0.46110282 |
+| Hagel | -0.67010058 |
+| Nebel | -0.52936389 |
+| Nieselregen | 0.60800748 |
