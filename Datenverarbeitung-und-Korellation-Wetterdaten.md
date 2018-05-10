@@ -45,6 +45,63 @@ Die Wetterdaten liegen zu Beginn in tausendfacher Form für jeden Tag vor, deswe
 
 # Visualisierung 
 Da für die Visualisierung Kibana verwendet wird, muss der fertige Datensatz in ein NDJSON Format umformiert werden, ein Schema bei elasticSearch angelegt werden und die Daten mittels Curl-Befehl zu elasticSearch gesendet werden. Das verwendete Schema sieht wie folgt aus: 
+PUT /weather_per_quarter
+{
+  "mappings": {
+    "doc": {
+      "properties": {
+        "quarter": {
+          "type": "date",
+          "format": "yyyy/MM/dd"
+        },
+        "n": {
+          "type": "integer"
+        },
+        "nr": {
+          "type": "integer"
+        },
+        "se": {
+          "type": "integer"
+        },
+        "h": {
+          "type": "integer"
+        },
+        "d": {
+          "type": "integer"
+        },
+        "tw": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}
+PUT /weather_sightings_per_day
+{
+  "mappings": {
+    "doc": {
+      "properties": {
+        "Date": {
+          "type": "date",
+          "format": "yyyy/MM/dd"
+        },
+        "occurrences": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "integer"
+        },
+        "ufo_amount": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}
+
+Es wird also ein Schema für die Visualisierung für jeden Tag und ein Schema für die Visualisierung pro Quartal angelegt.
+
+Mit folgendem Curl-Befehl werden die Daten dann an elasticSearch übermittelt
 
 
 
