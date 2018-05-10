@@ -33,7 +33,5 @@ In einigen Ufo-Sichtungen ist die Sichtungsuhrzeit 24:00 Uhr, was genau genommen
 ### toNdJson()
 In diesem Java Code befinden sich verschiedene Methoden die verwendet wurden um Datensätze zu verarbeiten. Eine grundlegende Methode ist `toNdJson()`. Diese Methode wandelt ein JSON-Array in ein NDJSON um. Dabei wird jedes Objekt, also jeder Eintrag, eingelesen und in eine neue Datei geschrieben. Vor jedes Objekt wird noch zusätzlich eine Indexzeile gesetzt, welche die ID sowie den Schemanamen enthält: ```{"index":{"_index":"ufo_data","_id":5}}``` Das Schema wird festgelegt mit Hilfe von Elasticsearch und Kibana.
 
-## Edit?
-
 ## ufo_empty_country_and_state_counter.py
 Dieses Python-Skript dient dazu die Datensätze mit fehlerhaften "Country" Attribut zu zählen. Dies dient zum Vorher/Nachher-Vergleich von den verarbeiteten/nicht verarbeiteten UFO Daten. Das Skript ließt die beiden Dateien ein und iteriert durch diese.
