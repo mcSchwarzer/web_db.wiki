@@ -57,5 +57,5 @@ Mithilfe von Kibana kann man die fehlende Korrelation visuell nachvolliehen. In 
 Ohne Alaska und Hawaii sieht es wie folgt aus:
 ![Korrelation ohne A&H](https://github.com/mcSchwarzer/web_db/blob/master/others/Bild2.png)
 
-# Kritisches Fazit
+# Fazit
 Schlussendlich kann man von keiner Korrelation zwischen den durchschnittlichen SAT- & ACT-Scores und den in Relation mit der Bevölkerungsanzahl gesetzten Ufo-Sichtungen reden. Leider wurden keine anderen Bildungs-Datensätze als diese, welche den Ansprüchen der Korrelation entsprechen, gefunden. Eventuell hätte ein passenderer Datensatz womöglich eine höhere Korrelation aufgewiesen.
