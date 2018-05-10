@@ -1,3 +1,7 @@
+### Elasticsearch
+Elasticsearch ist eine auf Apache Lucene basierende Suchengine, die Daten in sehr effizienten Datenstrukturen z.B. KDB trees speichert und somit sehr schnelle Zugriffe auf bestimmte Daten ermöglicht. Erreicht wird dies unter Anderem mit dem benötigten Datenformat(NDJSON), welches für jedes JSON Objekt einen Index und den Namen eines Schemas beinhaltet. Schematas können sowohl dynamisch als auch manuell angelegt werden. Dazu muss man über die REST 
+
+
 Elasticsearch und Kibana helfen zur Visualisierung und letztlich Datenauswertung.
 Um die relevanten Daten einzuspeisen folgen Sie bitte folgenden Anweisungen:
 
