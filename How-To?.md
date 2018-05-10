@@ -4,7 +4,7 @@ Um die Korrelation manuell durchführen zu können, wird der Ordner [Batch-Ausf�
 
      ```bash correlate.sh```
 
-Achten Sie bitte darauf, wie Sie Ihre Python-Laufzeitvariable benannt haben. Verwenden Sie "python3" gehen Sie wie beschrieben vor, verwenden Sie aber "python" führen Sie bitte die Shell-Datei [correlate python.sh](https://github.com/mcSchwarzer/web_db/blob/master/Batch-Ausfuehrung/correlate python.sh) aus.
+Achten Sie bitte darauf, wie Sie Ihre Python-Laufzeitvariable benannt haben. Verwenden Sie "python3" gehen Sie wie beschrieben vor, verwenden Sie aber "python" führen Sie bitte die Shell-Datei [correlate python.sh](https://github.com/mcSchwarzer/web_db/blob/master/Batch-Ausfuehrung/correlate_python.sh) aus.
 Sie finden nun alle ausgerechneten Korrelationskoeffizienten im Ordner [docs](https://github.com/mcSchwarzer/web_db/blob/master/Batch-Ausfuehrung/docs). Dabei wurde für jede Korrelation eine eigene Datei erstellt. 
 Außerdem wurde aus jeder Datendatei eine nd-json-Datei erstellt. Diese werden nun für den nächsten benötigt.
 
