@@ -21,7 +21,7 @@ Slack ist ein Tool mit dem man in einer Gruppe eine Vielzahl von Chaträumen er�
 Die Virtuelle Maschine, die wir von der DHBW zu Verfügung gestellt bekommen haben, wurde von uns verwendet, um mit den Datensätzen zusammen auf einem Stand und auf einer zentralen Instanz zu arbeiten. Zusätzlich kam hinzu, dass mehrere Gruppenmitglieder Probleme hatten bei der Verwendung von Docker.
 
 ### 5.WhatsApp
-Da WhatsApp heutzutage aus dem täglichen Leben nicht mehr wegzudenken ist, wurde natürlich der Messenger-Dienst von uns für jegliche Form der schriftlichen Kommunikation benutzt.
+Da WhatsApp heutzutage aus dem täglichen Leben nicht mehr wegzudenken ist, wurde natürlich der Messenger-Dienst von uns für jegliche Form der textuellen Kommunikation benutzt.
 
 ### 6. Google Drive und OneDrive
 Um auch teilweise sehr große Dateien untereinander auszutauschen, hat das Team Google Drive und OneDrive verwendet.
