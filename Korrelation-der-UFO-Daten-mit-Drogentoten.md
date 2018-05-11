@@ -8,6 +8,9 @@ Die grundlegende Schwierigkeit der Korrelation von UFO-Sichtungen mit Drogenkons
 
 Die ursprüngliche .csv-Datei wurde in eine .json-Datei umformatiert (https://www.freeformatter.com/batch-formatter.html). Ausgewertet wird der Korrelationsgrad in der Datei [testing.py](https://github.com/mcSchwarzer/web_db/blob/master/correlation/drugs/testing.py). (Die Korrelation kann auch automatisiert über eine Shell-Datei ausgeführt werden, siehe [[How To?]].)
 
+## Vorgehensweise
+Die Korrelation soll auf jeden Staat bezogen werden, dafür die Anzahl der Tode in einem Jahr in ein Array für jeden Staat für jedes Jahr zwischen 1999 und 2014 gespeichert. Diese Ergebnisse werden noch in der Datei [deathsauswertung.json](https://github.com/mcSchwarzer/web_db/blob/master/correlation/drugs/deathsauswertung.json) gespeichert. Außerdem werden die Ufo-Sichtungen in dieselbe Form gebracht, d.h. es werden alle Ufo-Sichtungen zwischen 1999 und 2014 dem jeweiligen Staat und Jahr zugeordnet, siehe [ufoauswertung.json](https://github.com/mcSchwarzer/web_db/blob/master/correlation/drugs/ufoauswertung.json). Schließlich können nun die Arrays pro Staat in Numpy mit der Methode .corrcoef() verglichen werden. Die gesamte Auswertung finden Sie in der Datei [Correlation_Drug-Poisining-Mortality with UFO-Sightings.txt](https://github.com/mcSchwarzer/web_db/blob/master/correlation/drugs/Correlation_Drug-Poisining-Mortality%20with%20UFO-Sightings.txt)
+
 ## Auswertung
 ![Korrelation per Staat](https://github.com/mcSchwarzer/web_db/blob/master/visualization/drugs/allestaaten.png)
 ![Tabelle der Korrelation pro Staat](https://github.com/mcSchwarzer/web_db/blob/master/visualization/drugs/table.png)
