@@ -6,7 +6,7 @@ Die grundlegende Schwierigkeit der Korrelation von UFO-Sichtungen mit Drogenkons
 | -----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|
 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
 
-Die ursprüngliche .csv-Datei wurde in eine .json-Datei umformatiert (https://www.freeformatter.com/batch-formatter.html). Ausgewertet wird der Korrelationsgrad in der Datei [testing.py](https://github.com/mcSchwarzer/web_db/blob/master/correlation/drugs/testing.py).
+Die ursprüngliche .csv-Datei wurde in eine .json-Datei umformatiert (https://www.freeformatter.com/batch-formatter.html). Ausgewertet wird der Korrelationsgrad in der Datei [testing.py](https://github.com/mcSchwarzer/web_db/blob/master/correlation/drugs/testing.py). (Die Korrelation kann auch automatisiert über eine Shell-Datei ausgeführt werden, siehe [[How To?]].)
 
 ## Auswertung
 ![Korrelation per Staat](https://github.com/mcSchwarzer/web_db/blob/master/visualization/drugs/allestaaten.png)
