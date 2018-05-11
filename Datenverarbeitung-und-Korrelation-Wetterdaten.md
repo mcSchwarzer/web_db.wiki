@@ -28,7 +28,7 @@ Folgende Anpassungen müssen zunächst gemacht werden, damit der Datensatz für 
 3. Tägliche Wetterstationsdaten müssen aufsummiert werden je Periode
 
 ### 1. Extraktion der Daten
-Für dieses Problem gibt es ein Feature von Kaggle.com mit welchem man sich einige Arbeit sparen kann. Wie im Kernel (KERNEL) zu sehen ist, hat der Kaggle-Kernel die Bibliothek "bq_helper" mit welcher man über einen DataBaseHelper-Objekt SQL-Queries auf csv-Dateien schicken kann. Folgendes SQL-Statement wurde verwendet um die Daten zunächst zu extrahieren:
+Für dieses Problem gibt es ein Feature von Kaggle.com mit welchem man sich einige Arbeit sparen kann. Wie im [Kernel](https://www.kaggle.com/mcblacker/first-try-to-get-weatherdata) zu sehen ist, hat der Kaggle-Kernel die Bibliothek "bq_helper" mit welcher man über einen DataBaseHelper-Objekt SQL-Queries auf csv-Dateien schicken kann. Folgendes SQL-Statement wurde verwendet um die Daten zunächst zu extrahieren:
  ```javascript
 "SELECT stn AS stationenNummerW,year AS jahr,mo AS monat,da AS tag,temp AS temperatur,fog AS nebel,rain_drizzle AS nieselRegen,snow_ice_pellets AS schneeEis,hail AS hagel,thunder AS donner,tornado_funnel_cloud as tornadoWolke FROM `bigquery-public-data.noaa_gsod.gsod1970`"
  ```
