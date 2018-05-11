@@ -6,3 +6,5 @@ Zunächst wird folgende These aufgestellt:
 Im Rahmen des Projektes fokussieren wir uns auf die USA. Das Land hat bei Weitem am meisten UFO-Sichtungen aufzuweisen.
 
 Die folgende Dokumentation zeigt die Vorgehensweise im Zusammenhang mit der Widerlegung der These.
+
+Um lokal die Korrelation berechnen zu lassen, kann der Ordner [Batch-Ausfuehrung](https://github.com/mcSchwarzer/web_db/tree/master/Batch-Ausfuehrung) verwendet werden, genauere Informationen finden Sie im Kapitel [[How To?]].
