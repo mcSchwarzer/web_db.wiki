@@ -52,7 +52,7 @@ Folgende Korrelationskoeffizienten wurden mittels NumPy ermittelt:
 | -0.03769507 | -0.06683018 | -0.15790117 | -0.18269223 | -0.19003445 | -0.26994778 |
 
 Es ist zwar eine leichte Erhöhung nach dem Entfernen von Alaska und Hawaii zu erkennen, dennoch kann man nicht von einer Korrelation sprechen.
-Mithilfe von Kibana kann man die fehlende Korrelation visuell nachvolliehen. In dieser Darstellung müsste bei einer Korrelation von 1 oder -1 eine Gerade entstehen, was allerdings nicht vorhanden ist:
+Mithilfe von Kibana kann man die fehlende Korrelation visuell nachvollziehen. Dafür nutzt man erneut den [Online-Converter](http://www.convertcsv.com/csv-to-json.htm) und schließlich die Klasse ```to_ndjson_edu_ufo```, um aus der CSV-Datei eine Datei im ND-Json-Format. In folgender Darstellung müsste bei einer Korrelation von 1 oder -1 eine Gerade vom Ursprung nach oben rechts entstehen, was allerdings nicht der Fall ist:
 ![Korrelation alle Staaten](https://github.com/mcSchwarzer/web_db/blob/master/others/Bild1.png)
 Ohne Alaska und Hawaii sieht es wie folgt aus:
 ![Korrelation ohne A&H](https://github.com/mcSchwarzer/web_db/blob/master/others/Bild2.png)
