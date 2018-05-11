@@ -5,11 +5,11 @@ Zur Widerspiegelung der Wirtschaftslage haben wir uns für die [Standard & Poor'
 | -----:|-----:|-----:|-----:|-----:|
 | ... | ... | ... | ... | ... |
 
-Open - Wert der Aktie bei Börsenbeginn (in USD)
-High - Höchster Wert den die Aktie am Tag erreicht hat
-Low Close - Höchster Wert den die Aktie am Tag erreicht hat
-Volume - Number of shares traded Wie viele Aktien wurden am Tag gehandelt
-Name - Name des Börsentickers
+* Open - Wert der Aktie bei Börsenbeginn (in USD)
+* High - Höchster Wert den die Aktie am Tag erreicht hat
+* Low Close - Höchster Wert den die Aktie am Tag erreicht hat
+* Volume - Number of shares traded Wie viele Aktien wurden am Tag gehandelt
+* Name - Name des Börsentickers
 
 
 Das Problem von dem S&P 500 Datensatz ist, dass die Daten auf die ganze USA bezogen sind. Aus diesem Grund kann man den Korrelationsgrad nur für die gesamte USA berechnen.
