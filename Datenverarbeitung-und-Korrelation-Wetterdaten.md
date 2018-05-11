@@ -131,7 +131,7 @@ Wie oben bereits erläutert sind auch hier die saisonalen Schwankungen gut zu er
 ![Visualisierung der drei stärksten Korellationen](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_34_31-DonnerSturmRegen_Korellation_ufo%20-%20Kibana.png)
 
 ## Korrelation mittels Korrelationskoeffizient
-Die Korrelationen wurden zunächst visuel betrachtet. Jetzt wird mit dem Korrelationskoeffizient der mathematische Wert für die Korrelation berechnet. Es wird die Python-Bibliothek numpy verwendet. 
+Die Korrelationen wurden zunächst visuell betrachtet. Jetzt wird mit dem Korrelationskoeffizient der mathematische Wert für die Korrelation berechnet. Es wird die Python-Bibliothek numpy verwendet. 
 Es ergeben sich folgende Koeffizienten für die tägliche Korrelation: 
 
 | Wetterereignis | Korrelationskoeffizient |
