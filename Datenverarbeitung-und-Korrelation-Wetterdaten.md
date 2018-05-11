@@ -7,7 +7,7 @@ Die Wetterdaten liegen in sehr umfangreicher Form vor und beinhalten Daten von �
 
 Grundsätzlich kann man beinahe alle diese Wettermessungen verwenden, um einen Zusammenhang mit UFO - Sichtungen zu überprüfen. Da UFO-Sichtungen allerdings seltene und besondere Ereignisse sind, haben wir uns dazu entschieden bei den Wetter-Daten auf bestimmte Wetterereignisse bzw. Wetterphänomene zu beschränken. 
 
-Im Folgenden entsprechen also die "Wetter-Daten" folgenden 6 Wetterereignisse:
+Im Folgenden entsprechen also die "Wetter-Daten" folgenden 6 Wetterereignissen:
 1. fog
 2. rain_drizzle
 3. snow_ice_pellets
@@ -15,10 +15,10 @@ Im Folgenden entsprechen also die "Wetter-Daten" folgenden 6 Wetterereignisse:
 5. thunder
 6. tornado_funnel_cloud
 
-Zum besseren Verständnis wird zusätzlich im Folgenden das Wording etwas angepasst zu: Nebel, Nieselregen, Schnee, Hagel, Donner und Tornadowolken. Im späteren Verlauf werden noch Abkürzungen eingeführt um die Größe der NDJSON Datein zu verringern (n,nr,s,h,d,tw).
+Zum besseren Verständnis wird zusätzlich im Folgenden das Wording etwas angepasst zu: Nebel, Nieselregen, Schnee, Hagel, Donner und Tornadowolken. Im späteren Verlauf werden noch Abkürzungen eingeführt, um die Größe der NDJSON Datein zu verringern (n,nr,s,h,d,tw).
 
 ## Datenursprung 
-Der Datensatz, der verwendet wird, entstammt von dem National Oceanic and Atmospheric Administration ( http://www.noaa.gov ) und beinhaltet die oben gezeigten Daten zwischen den Jahren 1929 und heute. Gefunden haben wir den Datensatz auf Kaggle ( https://www.kaggle.com/noaa/gsod ). 
+Der Datensatz, der verwendet wird, stammt von dem National Oceanic and Atmospheric Administration ( http://www.noaa.gov ) und beinhaltet die oben gezeigten Daten zwischen den Jahren 1929 und heute. Gefunden haben wir den Datensatz auf Kaggle ( https://www.kaggle.com/noaa/gsod ). 
 
 
 ## Datenverarbeitung 
@@ -28,26 +28,26 @@ Folgende Anpassungen müssen zunächst gemacht werden, damit der Datensatz für 
 3. Tägliche Wetterstationsdaten müssen aufsummiert werden je Periode
 
 ### 1. Extraktion der Daten
-Für dieses Problem gibt es ein Feature von Kaggle.com mit welchem man sich einige Arbeit sparen kann. Wie im [Kernel](https://www.kaggle.com/mcblacker/first-try-to-get-weatherdata) zu sehen ist, hat der Kaggle-Kernel die Bibliothek "bq_helper" mit welcher man über einen DataBaseHelper-Objekt SQL-Queries auf csv-Dateien schicken kann. Folgendes SQL-Statement wurde verwendet um die Daten zunächst zu extrahieren:
+Für dieses Problem gibt es ein Feature von Kaggle.com, mit welchem man sich einige Arbeit sparen kann. Wie im [Kernel](https://www.kaggle.com/mcblacker/first-try-to-get-weatherdata) zu sehen ist, hat der Kaggle-Kernel die Bibliothek "bq_helper" mit welcher man über einen DataBaseHelper-Objekt SQL-Queries auf csv-Dateien schicken kann. Folgendes SQL-Statement wurde verwendet um die Daten zunächst zu extrahieren:
  ```javascript
 "SELECT stn AS stationenNummerW,year AS jahr,mo AS monat,da AS tag,temp AS temperatur,fog AS nebel,rain_drizzle AS nieselRegen,snow_ice_pellets AS schneeEis,hail AS hagel,thunder AS donner,tornado_funnel_cloud as tornadoWolke FROM `bigquery-public-data.noaa_gsod.gsod1970`"
  ```
-Da für jedes Jahr ein eigener Datensatz vorliegt wird das Statement auf jede Datei angewendet von 1975 bis heute. Nun haben wir alle Daten von allen Wetterstationen weltweit. Die Beschränkung auf die USA wird im nächsten Schritt ausgeführt.
+Da für jedes Jahr ein eigener Datensatz vorliegt, wird das Statement auf jede Datei angewendet von 1975 bis heute. Nun haben wir alle Daten von allen Wetterstationen weltweit. Die Beschränkung auf die USA wird im nächsten Schritt ausgeführt.
 
 ### 2. Wetterstationen 
-Zunächst wird wie oben beschrieben der Datensatz extrahiert mit folgendem SQL-Statement:
+Zunächst wird, wie oben beschrieben ist, der Datensatz extrahiert mit folgendem SQL-Statement:
  ```javascript
 SELECT usaf AS stationenNummerS, lat As latitude, lon AS longitude FROM `bigquery-public-data.noaa_gsod.stations` WHERE country = 'US' AND lat IS NOT NULL AND lon IS NOT NULL AND NOT (lat = 0.0 AND lon = 0.0) ORDER BY usaf  
 ```
-Durch das Statement werden alle Stationen aus den USA herausgesucht und nicht valide Einträge werden entfernt. Ein weiteres Problem welches zu diesem Zeitpunkt noch nicht entdeckt wurde, ist dass es verhältnismäßig viele Einträge mit der Stationennummer 999999 gibt. Dies wird im Folgenden programmatisch gelöst.
+Durch das Statement werden alle Stationen aus den USA herausgesucht und nicht valide Einträge werden entfernt. Ein weiteres Problem, welches zu diesem Zeitpunkt noch nicht entdeckt wurde, ist dass es verhältnismäßig viele Einträge mit der Stationennummer 999999 gibt. Dies wird im Folgenden programmatisch gelöst.
 
-Da das Mappen der Stationennummern einer Join-Operation gleicht, könnte man das Matchen der Stationennummern aus den beiden Datensätzen in dem Kaggle-Kernel ausführen. Bei kleineren Datensätzen ist das auch möglich, allerdings reicht das memory limit nicht aus um dies auch bei großen Datensätzen zu tun. Der Join wird also programmatisch mittels Java ausgeführt. 
+Da das Mappen der Stationennummern einer Join-Operation gleicht, könnte man das Matchen der Stationennummern aus den beiden Datensätzen in dem Kaggle-Kernel mittels SQL ausführen. Bei kleineren Datensätzen ist das auch möglich, allerdings reicht das memory limit nicht aus um dies auch bei großen Datensätzen zu tun. Der Join wird also programmatisch mittels Java ausgeführt. 
 
 ### 3. Aufsummieren pro Periode
-Die Wetterdaten liegen zu Beginn in tausendfacher Form für jeden Tag vor, deswegen werden die Daten jetzt zusammengefasst 1. pro tag und 2. pro Qurtal. 
+Die Wetterdaten liegen zu Beginn in tausendfacher Form für jeden Tag vor, deswegen werden die Daten jetzt zusammengefasst 1. pro Tag und 2. pro Quartal. 
 
 # Visualisierung 
-Da für die Visualisierung Kibana verwendet wird, muss der fertige Datensatz in ein NDJSON Format umformiert werden, ein Schema bei elasticSearch angelegt werden und die Daten mittels Curl-Befehl zu elasticSearch gesendet werden. Das verwendete Schema sieht wie folgt aus: 
+Da für die Visualisierung Kibana verwendet wird, muss der fertige Datensatz in ein NDJSON Format umgeformt werden, ein Schema bei Elasticsearch angelegt werden und die Daten mittels Curl-Befehl zu elasticSearch gesendet werden. Das verwendete Schema sieht wie folgt aus: 
  ```javascript
 PUT /weather_per_quarter
 {
@@ -81,6 +81,7 @@ PUT /weather_per_quarter
   }
 }
  ```
+Die Wetterereignisse wurden hier durch einen Integer-Wert gekennzeichnet, wodurch die Aggregierbarkeit gegeben wird. 
  ```javascript
 PUT /weather_sightings_per_day
 {
@@ -109,15 +110,16 @@ Es wird also ein Schema für die Visualisierung für jeden Tag und ein Schema f�
 
 Mit folgendem Curl-Befehl werden die Daten dann an elasticSearch übermittelt:
  ```javascript
-curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/weather_sightings_per_day/doc/_bulk?pretty" --data-binary @PFAD_ZUM_Wetter_DATENSATZ_IN_NDJSON  
+curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/weather_quarter/doc/_bulk?pretty" --data-binary @PFAD_ZU_QUARTER_DATENSATZ  
+curl -H "Content-Type: application/x-ndjson" -XPUT "http://localhost:9200/weather_daily/doc/_bulk?pretty" --data-binary @PFAD_ZU_DAILY_DATENSÄTZEN 
 ```
 ## Darstellung und visuelle Korrelation
 
-Bei allen Bildern ist auf die Skalierung der Y-Achse zu achten, da die Zahlen teilweise unterschiedliche Größenordnungen annehmen
+Bei allen Bildern ist auf die Skalierung der Y-Achse zu achten, da die Zahlen teilweise unterschiedliche Größenordnungen besitzen.
 
 ### Korellation von Donner und UFO sightings: 
 ![Visualisierung Donner und UFO sightings](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_35_20-Korellation%20Donner%20-%20Kibana.png)
-Wie in der Dartellung aus Kibana zu erkennen ist, besteht eine gewisse Korellation zwischen den beiden Datensätzen. In dem Zeitausschnitt, der dargestellt wird, haben beide Funktionen gemeinsame lokale Maxima an ungefähr den selben Stellen und lokale Minima bestehen ebenfalls und ungefähr den gleiche Abschnitten. Man kann hier also sehen, dass die beide Funktionen einer ähnlichen saisonalen Schwankung ausgesetzt sind. 
+Wie in der Dartellung aus Kibana zu erkennen ist, besteht eine gewisse Korellation zwischen den beiden Datensätzen. In dem Zeitausschnitt, der dargestellt wird, haben beide Funktionen gemeinsame lokale Maxima an ungefähr den gleichen Stellen und lokale Minima bestehen ebenfalls und ungefähr an den gleichen Abschnitten. Man kann hier also sehen, dass die beide Funktionen einer ähnlichen saisonalen Schwankung ausgesetzt sind. 
 
 ### Korellation von Hagel und UFO sightings: 
 ![Visualisierung Hagel und UFO sightings](
@@ -129,7 +131,7 @@ Wie oben bereits erläutert sind auch hier die saisonalen Schwankungen gut zu er
 ![Visualisierung der drei stärksten Korellationen](https://github.com/mcSchwarzer/web_db/blob/master/visualization/pics/2018-05-09%2018_34_31-DonnerSturmRegen_Korellation_ufo%20-%20Kibana.png)
 
 ## Korrelation mittels Korrelationskoeffizient
-Die Korrelationen wurden zunächst visuel betrachtet. Jetzt wird mit dem Korrelationskoeffizient der mathematische Wert für die Korrelation berechnet. Es wird numpy verwendet. 
+Die Korrelationen wurden zunächst visuel betrachtet. Jetzt wird mit dem Korrelationskoeffizient der mathematische Wert für die Korrelation berechnet. Es wird die Python-Bibliothek numpy verwendet. 
 Es ergeben sich folgende Koeffizienten für die tägliche Korrelation: 
 
 | Wetterereignis | Korrelationskoeffizient |
