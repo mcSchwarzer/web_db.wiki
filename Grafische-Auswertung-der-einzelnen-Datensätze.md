@@ -28,5 +28,5 @@
 ## Korrelation Bildungsdaten
 ### Korrelation mit allen Staaten
 ![Korrelation alle Staaten](https://github.com/mcSchwarzer/web_db/blob/master/others/Bild1.png)
-## Korrelation ohne Alaska und Hawaii
+### Korrelation ohne Alaska und Hawaii
 ![Korrelation ohne A&H](https://github.com/mcSchwarzer/web_db/blob/master/others/Bild2.png)
